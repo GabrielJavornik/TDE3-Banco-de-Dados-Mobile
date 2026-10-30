@@ -1,0 +1,13 @@
+<Project>
+  <!-- Importado antes dos projetos: mantém os arquivos gerados longe do caminho
+       longo onde o ZIP pode ter sido extraído. Cada projeto/cópia tem seu cache. -->
+  <PropertyGroup Condition="$([MSBuild]::IsOSPlatform('windows'))">
+    <_Tde3ProjectKey>$([MSBuild]::StableStringHash('$(MSBuildProjectFullPath)').ToString('X8'))</_Tde3ProjectKey>
+    <Tde3BuildCacheRoot Condition="'$(Tde3BuildCacheRoot)' == ''">$(TEMP)\TDE3</Tde3BuildCacheRoot>
+    <_Tde3BuildRoot>$(Tde3BuildCacheRoot)\$(_Tde3ProjectKey)\</_Tde3BuildRoot>
+    <BaseIntermediateOutputPath>$(_Tde3BuildRoot)obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$(_Tde3BuildRoot)bin\</BaseOutputPath>
+    <!-- Ignorar também resíduos de compilações feitas antes desta configuração. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);$(MSBuildProjectDirectory)\obj\**;$(MSBuildProjectDirectory)\bin\**</DefaultItemExcludes>
+  </PropertyGroup>
+</Project>

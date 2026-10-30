@@ -1,0 +1,15 @@
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.apk
+*.aab
+*.keystore
+*.jks
+.env
+.env.*
+*.db
+*.db-*
+*.db3
+*.db3-*
